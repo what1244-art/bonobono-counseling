@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★☆ 3학년 1반 상담 신청 ☆★ with 교생쌤!!!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Diphylleia&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Do Hyeon','굴림',sans-serif;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        #FF6B9D 0px, #FF6B9D 40px,
+        #FFD93D 40px, #FFD93D 80px,
+        #6BCB77 80px, #6BCB77 120px,
+        #4D96FF 120px, #4D96FF 160px,
+        #B983FF 160px, #B983FF 200px
+      );
+    background-attachment:fixed;
+    min-height:100vh;
+    color:#000;
+    overflow-x:hidden;
+  }
+
+  /* 반짝이 별 둥둥 */
+  .sparkle{
+    position:fixed;
+    pointer-events:none;
+    user-select:none;
+    font-size:30px;
+    animation:spin 3s linear infinite;
+    z-index:1;
+    text-shadow:0 0 8px #fff;
+  }
+  .sp1{top:5%;left:5%;animation-delay:0s;color:#FFEB3B}
+  .sp2{top:8%;right:7%;animation-delay:-1s;color:#FF4081}
+  .sp3{top:25%;left:3%;animation-delay:-0.5s;color:#00E5FF;font-size:24px}
+  .sp4{top:40%;right:4%;animation-delay:-2s;color:#76FF03;font-size:36px}
+  .sp5{top:55%;left:6%;animation-delay:-1.5s;color:#FF9100}
+  .sp6{top:70%;right:5%;animation-delay:-0.8s;color:#FFEB3B;font-size:28px}
+  .sp7{top:85%;left:8%;animation-delay:-2.5s;color:#E040FB}
+  .sp8{top:30%;right:15%;animation-delay:-1.2s;color:#FFEB3B;font-size:22px}
+  @keyframes spin{
+    0%{transform:rotate(0deg) scale(1)}
+    50%{transform:rotate(180deg) scale(1.3)}
+    100%{transform:rotate(360deg) scale(1)}
+  }
+
+  /* 떠다니는 보노보노 (큰거) */
+  .bg-bono{
+    position:fixed;
+    z-index:0;
+    pointer-events:none;
+    animation:wobble 2.5s ease-in-out infinite;
+  }
+  .bg1{top:15%;left:-20px;width:120px;transform:rotate(-15deg);animation-delay:0s}
+  .bg2{bottom:5%;right:-15px;width:140px;transform:rotate(20deg);animation-delay:-1s}
+  @keyframes wobble{
+    0%,100%{transform:translateY(0) rotate(var(--r,0deg))}
+    50%{transform:translateY(-20px) rotate(calc(var(--r,0deg) + 8deg))}
+  }
+  .bg1{--r:-15deg}
+  .bg2{--r:20deg}
+
+  .container{
+    position:relative;
+    z-index:5;
+    max-width:540px;
+    margin:0 auto;
+    padding:24px 16px 60px;
+  }
+
+  /* 헤더 — 노란 폭발 효과 */
+  .header{
+    text-align:center;
+    margin-bottom:20px;
+    position:relative;
+    padding:30px 16px 24px;
+  }
+  .header-bg{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse at center, #FFEB3B 0%, #FFEB3B 35%, transparent 70%);
+    z-index:-1;
+    animation:pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+  }
+  .header-hero{
+    width:170px;
+    height:170px;
+    margin:0 auto 8px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#fff;
+    border:6px solid #000;
+    box-shadow:8px 8px 0 #FF4081, -8px 8px 0 #4D96FF;
+    animation:bobble 0.7s ease-in-out infinite alternate;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .header-hero img{width:115%;height:auto;display:block}
+  @keyframes bobble{
+    from{transform:rotate(-5deg) scale(1)}
+    to{transform:rotate(5deg) scale(1.05)}
+  }
+
+  .title{
+    font-family:'Black Han Sans',sans-serif;
+    font-size:42px;
+    line-height:1;
+    margin-top:14px;
+    background:linear-gradient(90deg,#FF1744,#FF9100,#FFEA00,#00E676,#00B0FF,#D500F9);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:2px #000;
+    paint-order:stroke fill;
+    text-shadow:
+      4px 4px 0 #fff,
+      6px 6px 0 #000;
+    transform:rotate(-2deg);
+    letter-spacing:-1px;
+  }
+  .subtitle{
+    font-family:'Do Hyeon',sans-serif;
+    font-size:22px;
+    margin-top:10px;
+    color:#000;
+    background:#FFEB3B;
+    display:inline-block;
+    padding:4px 14px;
+    border:3px solid #000;
+    border-radius:20px;
+    transform:rotate(1.5deg);
+    box-shadow:4px 4px 0 #FF4081;
+  }
+  .badge{
+    display:inline-block;
+    font-family:'Black Han Sans',sans-serif;
+    background:#000;
+    color:#FFEB3B;
+    padding:4px 16px;
+    font-size:18px;
+    margin-bottom:8px;
+    transform:rotate(-1deg);
+    letter-spacing:1px;
+    box-shadow:3px 3px 0 #FF4081;
+  }
+
+  /* 카드 — 두꺼운 검정 외곽선 */
+  .card{
+    background:#fff;
+    border:4px solid #000;
+    border-radius:24px;
+    padding:24px 20px;
+    box-shadow:8px 8px 0 #000;
+    position:relative;
+  }
+  .card::before{
+    content:'★ 상담신청서 ★';
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    background:#FF4081;
+    color:#fff;
+    font-family:'Black Han Sans',sans-serif;
+    font-size:18px;
+    padding:4px 18px;
+    border:3px solid #000;
+    border-radius:20px;
+    white-space:nowrap;
+    letter-spacing:1px;
+    box-shadow:3px 3px 0 #000;
+  }
+
+  /* 필드 */
+  .field{margin-bottom:20px;margin-top:14px}
+  .label{
+    display:block;
+    font-family:'Black Han Sans',sans-serif;
+    font-size:22px;
+    color:#000;
+    margin-bottom:10px;
+    letter-spacing:-0.5px;
+  }
+  .label .num{
+    display:inline-block;
+    width:30px;
+    height:30px;
+    background:#FF4081;
+    color:#fff;
+    border:3px solid #000;
+    border-radius:50%;
+    text-align:center;
+    line-height:25px;
+    font-size:16px;
+    margin-right:6px;
+    box-shadow:2px 2px 0 #000;
+    transform:rotate(-5deg);
+  }
+  .label .required{color:#FF1744;font-size:20px;margin-left:2px;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.3}}
+
+  input[type=text],
+  textarea,
+  select{
+    width:100%;
+    padding:14px 14px;
+    border:3px solid #000;
+    border-radius:14px;
+    font-size:17px;
+    font-family:'Do Hyeon','굴림',sans-serif;
+    background:#FFFDE7;
+    color:#000;
+    outline:none;
+    box-shadow:4px 4px 0 #4D96FF;
+    transition:all .15s ease;
+  }
+  input[type=text]:focus,
+  textarea:focus,
+  select:focus{
+    background:#fff;
+    box-shadow:4px 4px 0 #FF4081;
+    transform:translate(-1px,-1px);
+  }
+  textarea{resize:vertical;min-height:90px;line-height:1.5}
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'><path fill='%23000' d='M7 10L0 0h14z'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    background-color:#FFFDE7;
+    padding-right:40px;
+    cursor:pointer;
+  }
+
+  /* 라디오 그룹 */
+  .radio-group{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-option{flex:1;min-width:90px;position:relative}
+  .radio-option input{position:absolute;opacity:0;pointer-events:none}
+  .radio-option label{
+    display:block;
+    padding:14px 6px;
+    text-align:center;
+    background:#fff;
+    border:3px solid #000;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:18px;
+    font-family:'Black Han Sans',sans-serif;
+    color:#000;
+    transition:all .15s ease;
+    box-shadow:4px 4px 0 #000;
+    letter-spacing:-0.5px;
+  }
+  .radio-option label .emoji{display:block;font-size:30px;margin-bottom:2px;line-height:1}
+  .radio-option:nth-child(1) label{background:#FFD93D}
+  .radio-option:nth-child(2) label{background:#FF6B9D}
+  .radio-option:nth-child(3) label{background:#6BCB77}
+  .radio-option input:checked + label{
+    transform:translate(2px,2px) rotate(-3deg);
+    box-shadow:2px 2px 0 #000;
+    background:#000;
+    color:#FFEB3B;
+  }
+  .radio-option input:checked + label .emoji{transform:scale(1.3)}
+
+  /* 시간 섹션 */
+  #time-section{
+    display:none;
+    background:#FFEB3B;
+    border:3px solid #000;
+    border-radius:16px;
+    padding:14px;
+    margin-top:14px;
+    box-shadow:5px 5px 0 #FF4081;
+    transform:rotate(-1deg);
+  }
+  #time-section.show{display:block;animation:popIn .3s ease}
+  @keyframes popIn{
+    0%{transform:scale(.7) rotate(-1deg);opacity:0}
+    100%{transform:scale(1) rotate(-1deg);opacity:1}
+  }
+  .time-info{
+    font-family:'Black Han Sans',sans-serif;
+    font-size:18px;
+    color:#000;
+    margin-bottom:12px;
+    line-height:1.4;
+    padding:10px 12px;
+    background:#fff;
+    border:2px solid #000;
+    border-radius:10px;
+    text-align:center;
+  }
+  .time-info b{color:#FF1744}
+
+  /* 시간 라디오 */
+  .time-radio{display:flex;flex-direction:column;gap:10px}
+  .time-option{position:relative}
+  .time-option input{position:absolute;opacity:0;pointer-events:none}
+  .time-option label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    background:#fff;
+    border:3px solid #000;
+    border-radius:14px;
+    cursor:pointer;
+    box-shadow:4px 4px 0 #000;
+    transition:all .12s ease;
+  }
+  .time-option .t-emoji{font-size:32px;line-height:1;flex-shrink:0}
+  .time-option .t-main{
+    font-family:'Black Han Sans',sans-serif;
+    font-size:18px;
+    color:#000;
+    display:block;
+    letter-spacing:-0.5px;
+  }
+  .time-option .t-sub{
+    font-family:'Do Hyeon',sans-serif;
+    font-size:14px;
+    color:#FF1744;
+    display:block;
+  }
+  .time-option label > span:not(.t-emoji){display:flex;flex-direction:column;align-items:flex-start}
+  .time-option:nth-child(1) label{background:#FFD93D}
+  .time-option:nth-child(2) label{background:#FF6B9D}
+  .time-option:nth-child(3) label{background:#6BCB77}
+  .time-option input:checked + label{
+    transform:translate(2px,2px) rotate(-1deg);
+    box-shadow:2px 2px 0 #000;
+    background:#000;
+  }
+  .time-option input:checked + label .t-main{color:#FFEB3B}
+  .time-option input:checked + label .t-sub{color:#fff}
+
+  /* 제출 버튼 */
+  .submit-btn{
+    width:100%;
+    padding:18px;
+    background:linear-gradient(90deg,#FF1744,#FF9100,#FFEA00,#00E676,#00B0FF,#D500F9);
+    background-size:300% 100%;
+    color:#fff;
+    border:4px solid #000;
+    border-radius:18px;
+    font-size:26px;
+    font-family:'Black Han Sans',sans-serif;
+    cursor:pointer;
+    box-shadow:6px 6px 0 #000;
+    margin-top:14px;
+    letter-spacing:2px;
+    text-shadow:3px 3px 0 #000;
+    animation:rainbow 3s linear infinite;
+    transition:transform .1s;
+  }
+  @keyframes rainbow{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+  .submit-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
+  .submit-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #000}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+  /* 푸터 */
+  .footer{
+    text-align:center;
+    margin-top:20px;
+    font-family:'Black Han Sans',sans-serif;
+    font-size:18px;
+    color:#fff;
+    text-shadow:
+      -2px -2px 0 #000, 2px -2px 0 #000,
+      -2px 2px 0 #000, 2px 2px 0 #000,
+      4px 4px 0 #FF4081;
+    letter-spacing:1px;
+  }
+  .footer .heart{display:inline-block;animation:beat 0.6s infinite alternate;color:#FF1744}
+  @keyframes beat{from{transform:scale(1)}to{transform:scale(1.3)}}
+
+  /* 성공 모달 */
+  .success-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .success-modal.show{display:flex;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{
+    background:#FFEB3B;
+    border:5px solid #000;
+    border-radius:28px;
+    padding:32px 24px;
+    text-align:center;
+    max-width:340px;
+    box-shadow:10px 10px 0 #FF4081, 20px 20px 0 #4D96FF;
+    animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1);
+    position:relative;
+  }
+  @keyframes bounceIn{
+    0%{transform:scale(.3) rotate(-15deg);opacity:0}
+    60%{transform:scale(1.1) rotate(8deg)}
+    100%{transform:scale(1) rotate(-2deg);opacity:1}
+  }
+  .success-img{
+    width:160px;
+    height:160px;
+    margin:0 auto 14px;
+    border-radius:18px;
+    overflow:hidden;
+    border:4px solid #000;
+    box-shadow:5px 5px 0 #FF4081;
+    background:#fff;
+  }
+  .success-img img{width:100%;height:100%;object-fit:cover}
+  .success-title{
+    font-family:'Black Han Sans',sans-serif;
+    font-size:32px;
+    color:#000;
+    margin-bottom:8px;
+    text-shadow:3px 3px 0 #fff;
+    letter-spacing:1px;
+  }
+  .success-msg{
+    font-family:'Do Hyeon',sans-serif;
+    font-size:18px;
+    color:#000;
+    line-height:1.5;
+    margin-bottom:18px;
+    background:#fff;
+    padding:10px;
+    border:3px solid #000;
+    border-radius:12px;
+  }
+  .success-close{
+    padding:12px 28px;
+    background:#FF4081;
+    color:#fff;
+    border:3px solid #000;
+    border-radius:24px;
+    font-family:'Black Han Sans',sans-serif;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:4px 4px 0 #000;
+    letter-spacing:1px;
+  }
+  .success-close:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+
+  /* 모바일 */
+  @media (max-width:480px){
+    .container{padding:18px 12px 40px}
+    .header{padding:24px 10px 18px}
+    .header-hero{width:140px;height:140px}
+    .title{font-size:32px}
+    .subtitle{font-size:18px}
+    .card{padding:20px 16px}
+    .bg-bono{display:none}
+    .label{font-size:18px}
+    .submit-btn{font-size:22px}
+    .success-card{padding:24px 18px}
+    .success-title{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 반짝이 -->
+<span class="sparkle sp1">★</span>
+<span class="sparkle sp2">✦</span>
+<span class="sparkle sp3">☆</span>
+<span class="sparkle sp4">✿</span>
+<span class="sparkle sp5">★</span>
+<span class="sparkle sp6">✦</span>
+<span class="sparkle sp7">☆</span>
+<span class="sparkle sp8">✿</span>
+
+<!-- 배경 보노보노 -->
+<img src="images/bono3.jpeg" class="bg-bono bg1" alt="">
+<img src="images/bono6.jpeg" class="bg-bono bg2" alt="">
+
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-bg"></div>
+    <div class="badge">★ 3학년 1반 ★</div>
+    <div class="header-hero">
+      <img src="images/bono1.png" alt="보노보노">
+    </div>
+    <h1 class="title">상담<br>신청서!!!</h1>
+    <p class="subtitle">＼ 교생쌤이랑 톡톡 ／</p>
+  </div>
+
+  <!-- 카드 -->
+  <div class="card">
+    <form id="counseling-form">
+
+      <!-- 1. 이름 -->
+      <div class="field">
+        <label class="label" for="name"><span class="num">1</span>이름이 뭐야?<span class="required">★</span></label>
+        <input type="text" id="name" name="name" placeholder="여기에 이름 적기!!" required>
+      </div>
+
+      <!-- 2. 상담 참여 -->
+      <div class="field">
+        <label class="label"><span class="num">2</span>상담 ㄱㄱ?<span class="required">★</span></label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="yes" name="participate" value="예" required>
+            <label for="yes"><span class="emoji">🙋</span>응!</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="no" name="participate" value="아니오">
+            <label for="no"><span class="emoji">🙅</span>노노</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="maybe" name="participate" value="잘 모르겠다.">
+            <label for="maybe"><span class="emoji">🤔</span>음...</label>
+          </div>
+        </div>
+
+        <!-- 시간 선택 -->
+        <div id="time-section">
+          <div class="time-info">
+            언제 만날까??<br>아래서 골라봐 👇
+          </div>
+          <div class="time-radio">
+            <div class="time-option">
+              <input type="radio" id="t-morning" name="time-slot" value="morning">
+              <label for="t-morning">
+                <span class="t-emoji">🌅</span>
+                <span class="t-main">아침 1타임</span>
+                <span class="t-sub">08:20 ~ 08:35</span>
+              </label>
+            </div>
+            <div class="time-option">
+              <input type="radio" id="t-lunch" name="time-slot" value="lunch">
+              <label for="t-lunch">
+                <span class="t-emoji">☀️</span>
+                <span class="t-main">점심 1타임</span>
+                <span class="t-sub">13:20 ~ 13:35</span>
+              </label>
+            </div>
+            <div class="time-option">
+              <input type="radio" id="t-class" name="time-slot" value="class">
+              <label for="t-class">
+                <span class="t-emoji">📚</span>
+                <span class="t-main">비전공/전공 시간</span>
+                <span class="t-sub">수업 시간 내 가능!</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 요즘 고민 -->
+      <div class="field">
+        <label class="label" for="worry"><span class="num">3</span>요즘 고민이 뭐야?<span class="required">★</span></label>
+        <textarea id="worry" name="worry" placeholder="다 털어놔!! 비밀 ㄹㅇ 지킴 🤐" required></textarea>
+      </div>
+
+      <!-- 4. 상담 내용 -->
+      <div class="field">
+        <label class="label" for="content"><span class="num">4</span>뭔 얘기 하고 싶어?</label>
+        <textarea id="content" name="content" placeholder="아무거나 ㄱㄱ 💬"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">★ ㄱㄱㄱ 보내기 ★</button>
+
+    </form>
+  </div>
+
+  <div class="footer">
+    <span class="heart">♥</span> 보노보노가 응원함 <span class="heart">♥</span>
+  </div>
+</div>
+
+<!-- 성공 모달 -->
+<div class="success-modal" id="success-modal">
+  <div class="success-card">
+    <div class="success-img"><img src="images/bono4.jpeg" alt="정말 대단해"></div>
+    <h2 class="success-title">정말 대단해!!!</h2>
+    <p class="success-msg">신청 완료ㅇㅋㅇㅋ<br>곧 만나러 갈게~ ㄱㄱ ✨</p>
+    <button class="success-close" onclick="location.reload()">또 쓰기</button>
+  </div>
+</div>
+
+<iframe name="hidden-iframe" id="hidden-iframe" style="display:none" onload="handleIframeLoad()"></iframe>
+
+<script>
+  const ENTRY = {
+    name: 'entry.2005620554',
+    participate: 'entry.1045781291',
+    timeHour: 'entry.617405818_hour',
+    timeMinute: 'entry.617405818_minute',
+    worry: 'entry.1065046570',
+    content: 'entry.839337160',
+  };
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfDxVh147X5Ua7o2fKgUM5KPLC9r7GcMqky9Sdh1BQwyreyCA/formResponse';
+
+  const radios = document.querySelectorAll('input[name="participate"]');
+  const timeSection = document.getElementById('time-section');
+  const clearTimeSlot = () => {
+    document.querySelectorAll('input[name="time-slot"]').forEach(t => t.checked = false);
+  };
+  radios.forEach(r => {
+    r.addEventListener('change', () => {
+      if (r.value === '예' && r.checked) {
+        timeSection.classList.add('show');
+      } else {
+        timeSection.classList.remove('show');
+        clearTimeSlot();
+      }
+    });
+  });
+
+  // 시간 슬롯 → Google Form 시간 + 내용 노트 매핑
+  const TIME_SLOT_MAP = {
+    morning: { hour: '08', minute: '20', label: '아침 1타임 (08:20~08:35)' },
+    lunch:   { hour: '13', minute: '20', label: '점심 1타임 (13:20~13:35)' },
+    class:   { hour: null, minute: null, label: '비전공/전공 시간 내 가능' },
+  };
+
+  const form = document.getElementById('counseling-form');
+  const submitBtn = document.getElementById('submit-btn');
+  let submitted = false;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitted) return;
+    submitted = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '★ 보내는중,,, ★';
+
+    const name = document.getElementById('name').value.trim();
+    const participate = document.querySelector('input[name="participate"]:checked')?.value || '';
+    const slotKey = document.querySelector('input[name="time-slot"]:checked')?.value || '';
+    const slot = TIME_SLOT_MAP[slotKey];
+    const worry = document.getElementById('worry').value.trim();
+    let content = document.getElementById('content').value.trim();
+
+    // 비전공/전공 시간 옵션은 시간 필드에 못 들어가니까 내용 앞에 표시
+    if (slot && slot.hour === null) {
+      content = `[희망 시간: ${slot.label}]` + (content ? '\n\n' + content : '');
+    }
+
+    const ghostForm = document.createElement('form');
+    ghostForm.action = FORM_URL;
+    ghostForm.method = 'POST';
+    ghostForm.target = 'hidden-iframe';
+    ghostForm.style.display = 'none';
+
+    const append = (n, v) => {
+      const i = document.createElement('input');
+      i.type = 'hidden';
+      i.name = n;
+      i.value = v;
+      ghostForm.appendChild(i);
+    };
+
+    append(ENTRY.name, name);
+    append(ENTRY.participate, participate);
+    if (slot && slot.hour !== null) {
+      append(ENTRY.timeHour, slot.hour);
+      append(ENTRY.timeMinute, slot.minute);
+    }
+    append(ENTRY.worry, worry);
+    if (content) append(ENTRY.content, content);
+
+    document.body.appendChild(ghostForm);
+    ghostForm.submit();
+
+    setTimeout(showSuccess, 1800);
+  });
+
+  let successShown = false;
+  function showSuccess(){
+    if (successShown) return;
+    successShown = true;
+    document.getElementById('success-modal').classList.add('show');
+  }
+  function handleIframeLoad(){
+    if (submitted) showSuccess();
+  }
+</script>
+
+</body>
+</html>
